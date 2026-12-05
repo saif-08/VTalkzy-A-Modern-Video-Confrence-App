@@ -1,7 +1,8 @@
-import React,{useRef,useState,useEffect} from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import io from "socket.io-client";
 import { Badge, IconButton, TextField } from '@mui/material';
 import { Button } from '@mui/material';
+import styles from "../styles/VideoMeetComponent.module.css";
 
 const server_url = "http://localhost:8000";
 
@@ -13,7 +14,7 @@ const peerConfigConnections = {
     ]
 }
 function VideoMeet() {
-     var socketRef = useRef();
+    var socketRef = useRef();
     let socketIdRef = useRef();
 
     let localVideoref = useRef();
@@ -46,13 +47,13 @@ function VideoMeet() {
 
     let [videos, setVideos] = useState([])
 
-       useEffect(() => {
+    useEffect(() => {
         console.log("HELLO")
         getPermissions();
 
     })
 
-       const getPermissions = async () => {
+    const getPermissions = async () => {
         try {
             const videoPermission = await navigator.mediaDevices.getUserMedia({ video: true });
             if (videoPermission) {
@@ -91,6 +92,25 @@ function VideoMeet() {
             console.log(error);
         }
     };
+
+
+       useEffect(() => {
+        if (video !== undefined && audio !== undefined) {
+            getUserMedia();
+            console.log("SET STATE HAS ", video, audio);
+
+        }
+
+
+    }, [video, audio])
+
+
+    let getMedia = () => {
+        setVideo(videoAvailable);
+        setAudio(audioAvailable);
+        connectToSocketServer();
+
+    }
 
 
     let getUserMediaSuccess = (stream) => {
@@ -144,7 +164,7 @@ function VideoMeet() {
     }
 
 
-        let getUserMedia = () => {
+    let getUserMedia = () => {
         if ((video && videoAvailable) || (audio && audioAvailable)) {
             navigator.mediaDevices.getUserMedia({ video: video, audio: audio })
                 .then(getUserMediaSuccess)
@@ -158,25 +178,9 @@ function VideoMeet() {
         }
     }
 
-     useEffect(() => {
-        if (video !== undefined && audio !== undefined) {
-            getUserMedia();
-            console.log("SET STATE HAS ", video, audio);
-
-        }
+ 
 
 
-    }, [video, audio])
-
-
- let getMedia = () => {
-        setVideo(videoAvailable);
-        setAudio(audioAvailable);
-        connectToSocketServer();
-
-    }
-
-   
     let gotMessageFromServer = (fromId, message) => {
         var signal = JSON.parse(message)
 
@@ -199,7 +203,7 @@ function VideoMeet() {
         }
     }
 
-    let addMessage=()=>{
+    let addMessage = () => {
 
     }
 
@@ -272,8 +276,8 @@ function VideoMeet() {
                     if (window.localStream !== undefined && window.localStream !== null) {
                         connections[socketListId].addStream(window.localStream)
                     } else {
-                     //blacksilence
-                      let blackSilence = (...args) => new MediaStream([black(...args), silence()])
+                        //blacksilence
+                        let blackSilence = (...args) => new MediaStream([black(...args), silence()])
                         window.localStream = blackSilence()
                         connections[socketListId].addStream(window.localStream)
                     }
@@ -301,7 +305,7 @@ function VideoMeet() {
     }
 
     // for muted voice or no voice case
-        let silence = () => {
+    let silence = () => {
         let ctx = new AudioContext()
         let oscillator = ctx.createOscillator()
         let dst = oscillator.connect(ctx.createMediaStreamDestination())
@@ -318,13 +322,13 @@ function VideoMeet() {
         return Object.assign(stream.getVideoTracks()[0], { enabled: false })
     }
 
-     let connect = () => {
+    let connect = () => {
         setAskForUsername(false);
         getMedia();
     }
 
     return (
-         <div>
+        <div>
 
             {askForUsername === true ?
 
@@ -340,8 +344,27 @@ function VideoMeet() {
                         <video ref={localVideoref} autoPlay muted></video>
                     </div>
 
-                </div> :<></>}</div>
-                 )
+                </div> :
+                <div>
+                    <video ref={localVideoref} autoplay muted></video>
+                    {
+                        videos.map((video)=>(
+                            <div key={video.socketId}>
+                            <h2>{video.socketId}</h2>
+                            <video dataSocket={video.socketId} ref={ref=>{
+                                if(ref && video.stream){
+                                   ref.srcObject= video.stream;
+                                }
+                            }}
+                            autoPlay 
+                            ></video>
+                            </div>
+                            
+                        ))
+                    }
+                </div>}
+        </div>
+    )
 }
 
 
