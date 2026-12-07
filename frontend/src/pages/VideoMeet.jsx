@@ -210,6 +210,7 @@ function VideoMeet() {
 
 
     let connectToSocketServer = () => {
+        
         socketRef.current = io.connect(server_url, { secure: false })
 
         socketRef.current.on('signal', gotMessageFromServer)
@@ -302,6 +303,7 @@ function VideoMeet() {
                 }
             })
         })
+        
     }
 
     // for muted voice or no voice case
@@ -345,13 +347,13 @@ function VideoMeet() {
                     </div>
 
                 </div> :
-                <div>
-                    <video ref={localVideoref} autoplay muted></video>
+                <div className={styles.meetVideoContainer}>
+                    <video ref={localVideoref} autoPlay  ></video>
                     {
                         videos.map((video)=>(
-                            <div key={video.socketId}>
+                            <div className={styles.meetUserVideo} key={video.socketId}>
                             <h2>{video.socketId}</h2>
-                            <video dataSocket={video.socketId} ref={ref=>{
+                            <video data-socket={video.socketId} ref={ref=>{
                                 if(ref && video.stream){
                                    ref.srcObject= video.stream;
                                 }
