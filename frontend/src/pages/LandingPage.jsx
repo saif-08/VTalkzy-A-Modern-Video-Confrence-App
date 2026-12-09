@@ -1,7 +1,8 @@
 import React from 'react';
 import "../App.css"
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 function LandingPage() {
+    const navigate=useNavigate();
     return (
                 <div className='landingPageContainer'>
             <nav>
@@ -9,9 +10,15 @@ function LandingPage() {
                     <h2>VTalkZy</h2>
                 </div>
                 <div className='navlist'>
-                    <p>Join as Guest</p>
-                    <p>Register</p>
-                    <div role='button'>
+                    <p onClick={()=>{
+                        navigate("/asdasd")
+                    }}>Join as Guest</p>
+                    <p onClick={()=>{
+                        navigate("/auth")
+                    }}>Register</p>
+                    <div  role='button' onClick={()=>{
+                        navigate("/auth")
+                    }}>
                         <p>Login</p>
                     </div>
                 </div>

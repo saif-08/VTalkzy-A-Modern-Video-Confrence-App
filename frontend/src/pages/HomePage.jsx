@@ -4,11 +4,20 @@ import { useNavigate } from 'react-router-dom'
 import "../App.css";
 import { Button, IconButton, TextField } from '@mui/material';
 import RestoreIcon from '@mui/icons-material/Restore';
+import { HistoryContext } from '../contexts/HistoryContext';
 
 
 function HomeComponent() {
 
-let navigate=useNavigate();
+  let navigate = useNavigate();
+    const [meetingCode, setMeetingCode] = useState("");
+
+
+    const {addToUserHistory} = useContext(HistoryContext);
+    let handleJoinVideoCall = async () => {
+        await addToUserHistory(meetingCode)
+        navigate(`/${meetingCode}`)
+    }
   
 
     return (
@@ -50,8 +59,8 @@ let navigate=useNavigate();
 
                         <div style={{ display: 'flex', gap: "10px" }}>
 
-                            <TextField  id="outlined-basic" label="Meeting Code" variant="outlined" />
-                            <Button  variant='contained'>Join</Button>
+                            <TextField onChange={e => setMeetingCode(e.target.value)} id="outlined-basic" label="Meeting Code" variant="outlined" />
+                            <Button onClick={handleJoinVideoCall} variant='contained'>Join</Button>
 
                         </div>
                     </div>
