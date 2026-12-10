@@ -37,7 +37,7 @@ function VideoMeet() {
 
     let [screen, setScreen] = useState();
 
-    let [showModal, setModal] = useState(true);
+    let [showModal, setModal] = useState(false);
 
     let [screenAvailable, setScreenAvailable] = useState();
 
@@ -45,7 +45,7 @@ function VideoMeet() {
 
     let [message, setMessage] = useState("");
 
-    let [newMessages, setNewMessages] = useState(3);
+    let [newMessages, setNewMessages] = useState(0);
 
     let [askForUsername, setAskForUsername] = useState(true);
 
@@ -54,6 +54,8 @@ function VideoMeet() {
     const videoRef = useRef([])
 
     let [videos, setVideos] = useState([])
+    let [mineMessage,setmineMessage]=useState(false);
+    let [othersmessage,setothersmessage]=useState(false);
 
     useEffect(() => {
         console.log("HELLO")
@@ -415,13 +417,20 @@ function VideoMeet() {
 
     //add message in chat window
         const addMessage = (data, sender, socketIdSender) => {
+           
         setMessages((prevMessages) => [
             ...prevMessages,
-            { sender: sender, data: data }
+            { sender: sender, data: data, isMine: socketIdSender === socketIdRef.current }
         ]);
         if (socketIdSender !== socketIdRef.current) {
             setNewMessages((prevNewMessages) => prevNewMessages + 1);
         }
+         
+         
+        if(showModal){
+            setNewMessages(0);
+        }
+       
     };
 
 
@@ -431,6 +440,21 @@ function VideoMeet() {
         setMessage("");
 
     }
+    //handle chat screen and new message
+    const handleChat=() => {
+        setModal(!showModal)
+         
+            setNewMessages(0);
+        
+
+    }
+    useEffect(()=>{
+        if(showModal){
+            setNewMessages(0);
+        }
+    },[newMessages]);
+
+   
 
     let connect = () => {
         setAskForUsername(false);
@@ -467,11 +491,22 @@ function VideoMeet() {
                                 {messages.length !== 0 ? messages.map((item, index) => {
 
                                     console.log(messages)
+                                    
                                     return (
-                                        <div style={{ marginBottom: "20px" }} key={index}>
-                                            <p style={{ fontWeight: "bold" }}>{item.sender}</p>
-                                            <p>{item.data}</p>
+                                        <>
+                                     {item.isMine?
+                                        <div className={styles.myMessage} key={index}>
+                                            <p className={styles.messageSender}>{item.sender}</p>
+                                            <p className={styles.messageContent}>{item.data}</p>
+                                        </div>:
+                                        <div className={styles.otherMessage} key={index}>
+                                            <p className={styles.messageSender}>{item.sender}</p>
+                                            <p className={styles.messageContent}>{item.data}</p>
                                         </div>
+                                     }
+                                     </>
+                                
+                                        
                                     )
                                 }) : <p>No Messages Yet</p>}
 
@@ -504,10 +539,11 @@ function VideoMeet() {
                                 {screen === true ? <ScreenShareIcon /> : <StopScreenShareIcon />}
                             </IconButton> : <></>}
 
-                        <Badge badgeContent={newMessages} max={999} color='secondary'>
-                            <IconButton  onClick={() => setModal(!showModal)} style={{ color: "white" }}>
+                        <Badge  badgeContent={newMessages} max={999} color='secondary'>
+                            <IconButton  onClick={handleChat} style={{ color: "white" }}>
                                 <ChatIcon />                        </IconButton>
                         </Badge>
+                        
 
                     </div>
 

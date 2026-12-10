@@ -3,6 +3,13 @@ import "../App.css"
 import { Link, useNavigate } from 'react-router-dom'
 function LandingPage() {
     const navigate=useNavigate();
+    const randomPath=()=>{
+        let path ="";
+        for(let i=0;i<5;i++){
+             path+=Math.floor(Math.random()*10);
+        }
+       return `/a${path[0]}d${path[1]}p${path[2]}r${path[3]}tt${path[4]}`;
+    }
     return (
                 <div className='landingPageContainer'>
             <nav>
@@ -11,7 +18,7 @@ function LandingPage() {
                 </div>
                 <div className='navlist'>
                     <p onClick={()=>{
-                        navigate("/asdasd")
+                        navigate(randomPath());
                     }}>Join as Guest</p>
                     <p onClick={()=>{
                         navigate("/auth")

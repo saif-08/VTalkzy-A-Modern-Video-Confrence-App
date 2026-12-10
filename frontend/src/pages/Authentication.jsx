@@ -68,7 +68,17 @@ export default function Authentication() {
 
     return (
         <ThemeProvider theme={defaultTheme}>
-            <Grid container component="main" sx={{ height: '100vh' }}>
+            <Grid container component="main" sx={{
+                 height: '100vh',
+                 backgroundImage: 'url("/authPageBg.png")',
+                 backgroundRepeat: 'no-repeat',
+                        backgroundColor: (t) =>
+                            t.palette.mode === 'light' ? t.palette.grey[50] : t.palette.grey[900],
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        // marginLeft: "auto",
+                        
+                         }}>
                 <CssBaseline />
                 <Grid
                     item
@@ -76,16 +86,15 @@ export default function Authentication() {
                     sm={4}
                     md={7}
                     sx={{
-                        backgroundImage: 'url(https://source.unsplash.com/random?wallpapers)',
-                        backgroundRepeat: 'no-repeat',
-                        backgroundColor: (t) =>
-                            t.palette.mode === 'light' ? t.palette.grey[50] : t.palette.grey[900],
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
+                        
+            
                         marginLeft: "auto"
                     }}
                 />
-                <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
+                <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square sx={{
+        bgcolor: "transparent",width:"35%"
+       
+    }}>
                     <Box
                         sx={{
                             my: 8,
@@ -93,24 +102,27 @@ export default function Authentication() {
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
+                            
+                            
                         }}
                     >
-                        <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
+                        <Avatar sx={{ m: 1, bgcolor: '#7040F0' }}>
                             <LockOutlinedIcon />
                         </Avatar>
 
 
                         <div>
-                            <Button variant={formState === 0 ? "contained" : ""} onClick={() => { setFormState(0) }}>
+                            <Button style={{color:"white"}}variant={formState === 0 ? "contained" : ""} onClick={() => { setFormState(0) }}>
                                 Sign In
                             </Button>
-                            <Button variant={formState === 1 ? "contained" : ""} onClick={() => { setFormState(1) }}>
+                            <Button style={{color:"white"}} variant={formState === 1 ? "contained" : ""} onClick={() => { setFormState(1) }}>
                                 Sign Up
                             </Button>
                         </div>
 
                         <Box component="form" noValidate sx={{ mt: 1 }}>
                             {formState === 1 ? <TextField
+            
                                 margin="normal"
                                 required
                                 fullWidth
@@ -119,6 +131,26 @@ export default function Authentication() {
                                 name="username"
                                 value={name}
                                 autoFocus
+                                 sx={{
+         "& .MuiInputLabel-root": {
+            color: "#E5E7F0"
+        },
+        "& .MuiInputLabel-root.Mui-focused": {
+            color: "#00C0F0"
+        },
+        "& .MuiOutlinedInput-root": {
+            color: "white",
+            "& fieldset": {
+                borderColor: "#7040F0"
+            },
+            "&:hover fieldset": {
+                borderColor: "#00C0F0"
+            },
+            "&.Mui-focused fieldset": {
+                borderColor: "#00C0F0"
+            }
+        }
+    }}
                                 onChange={(e) => setName(e.target.value)}
                             /> : <></>}
 
@@ -131,6 +163,26 @@ export default function Authentication() {
                                 name="username"
                                 value={username}
                                 autoFocus
+                                 sx={{
+         "& .MuiInputLabel-root": {
+            color: "#E5E7F0"
+        },
+        "& .MuiInputLabel-root.Mui-focused": {
+            color: "#00C0F0"
+        },
+        "& .MuiOutlinedInput-root": {
+            color: "white",
+            "& fieldset": {
+                borderColor: "#7040F0"
+            },
+            "&:hover fieldset": {
+                borderColor: "#00C0F0"
+            },
+            "&.Mui-focused fieldset": {
+                borderColor: "#00C0F0"
+            }
+        }
+    }}
                                 onChange={(e) => setUsername(e.target.value)}
 
                             />
@@ -142,6 +194,26 @@ export default function Authentication() {
                                 label="Password"
                                 value={password}
                                 type="password"
+                                 sx={{
+         "& .MuiInputLabel-root": {
+            color: "#E5E7F0"
+        },
+        "& .MuiInputLabel-root.Mui-focused": {
+            color: "#00C0F0"
+        },
+        "& .MuiOutlinedInput-root": {
+            color: "white",
+            "& fieldset": {
+                borderColor: "#7040F0"
+            },
+            "&:hover fieldset": {
+                borderColor: "#00C0F0"
+            },
+            "&.Mui-focused fieldset": {
+                borderColor: "#00C0F0"
+            }
+        }
+    }}
                                 onChange={(e) => setPassword(e.target.value)}
 
                                 id="password"

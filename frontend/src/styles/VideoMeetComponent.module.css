@@ -54,9 +54,75 @@
     position: relative;
     height: 100%;
 }
+.chattingDisplay{
+        height: 500px;          
+    overflow-y: auto;       
+    overflow-x: hidden;     
+
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+    
+}
+.chattingDisplay::-webkit-scrollbar {
+    display: none;
+}
 
 
 .chattingArea {
     position: absolute;
     bottom: 0;
+}
+/* Your messages - Right side */
+.myMessage {
+    background-color: #005c4b;
+    color: #ffffff;
+
+    width: fit-content;
+    max-width: 75%;
+    min-width: 100px;
+
+    margin: 8px 5px 8px auto;
+    padding: 4px 8px;
+
+    border-radius: 10px 0px 10px 10px;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Other users' messages - Left side */
+.otherMessage {
+    background-color: #202c33;
+    color: #ffffff;
+
+    width: fit-content;
+    max-width: 75%;
+    min-width: 100px;
+
+    margin: 8px auto 5px 10px;
+    padding: 4px 8px;
+
+    border-radius: 0px 10px 10px 10px;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Sender name */
+.messageSender {
+    font-size: 12px;
+    font-weight: 600;
+    color: #53bdeb;
+
+    margin: 0 0 5px 0;
+}
+
+/* Actual message */
+.messageContent {
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
