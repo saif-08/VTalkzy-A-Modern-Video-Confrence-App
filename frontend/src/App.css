@@ -59,7 +59,7 @@
   width: auto;
 }
 
-.homeContainer{
+/* .homeContainer{
       min-height: 100vh;
     padding: 20px 0;
 
@@ -69,7 +69,7 @@
         linear-gradient(135deg, #0B1224, #101B35, #11172B);
 
     color: #E8EFFF;
-}
+} */
 
 .navBar {
   display: flex;
@@ -78,31 +78,4 @@
   padding-inline: 20px;
   text-align: center;
 
-}
-.meetContainer {
-  display: flex;
-  padding-inline: 20px;
-  height: 80vh;
-  gap: 10vw;
-  justify-content: center;
-}
-
-
-
-.leftPanel {
-  height: 100%;
-  display: flex;
-  align-items: center;
-
-}
-
-.rightPanel {
-  display: flex;
-  align-items: center;
-}
-
-.rightPanel > img {
-  width: 30vw;
-  height: auto;
-  border-radius: 20px;
 }
