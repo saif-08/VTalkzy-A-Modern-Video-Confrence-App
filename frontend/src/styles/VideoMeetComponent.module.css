@@ -1,7 +1,14 @@
 .meetVideoContainer {
     position: relative;
     height: 100vh;
-    background: rgb(1, 4, 48);
+    /* background: rgb(1, 4, 48); */
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(8, 112, 240, 0.16), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(112, 64, 240, 0.16), transparent 35%),
+        linear-gradient(135deg, #0B1224, #101B35, #11172B);
+
+    
 }
 
 .meetUserVideo {
@@ -41,26 +48,55 @@
 }
 
 .chatRoom {
-    position: absolute;
-    height: 90vh;
-    right: 0;
-    background: white;
-    border-radius: 10px;
+     
+           position: absolute;
+         right: 0;
+  
     width: 30vw;
-    padding-inline: 20px;
-}
+    height: 95vh;
+  
+    background-color:  #0b141a;;
+    color: #e9edef;
 
-.chatContainer {
+    border: 1px solid #2a3942;
+    border-radius: 12px;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    
+  
+
+   
+}
+    .chatContainer{
     position: relative;
     height: 100%;
+    
+        
+    }
+
+.chatHeading {
+    position: relative;
+    height: 10%; 
+     background-color: #202c33;
+    color: #e9edef;
+    
+
+    padding: 5px 5px;
+    border-bottom: 1px solid #2a3942;
+
+    
 }
 .chattingDisplay{
-        height: 500px;          
-    overflow-y: auto;       
-    overflow-x: hidden;     
+         height: 73%;          
+      flex: 1;
+    min-height: 0;
+   
 
-    scrollbar-width: none; 
-    -ms-overflow-style: none; 
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     
 }
 .chattingDisplay::-webkit-scrollbar {
@@ -71,7 +107,70 @@
 .chattingArea {
     position: absolute;
     bottom: 0;
+     background-color: #202c33;
+     width:100%;
+     height: 15%;
+
+    padding: 12px;
+    border-top: 1px solid #2a3942;
+
+    display: flex;
+    align-items: center;
+    gap: 0 10px;
+    overflow-x: hidden;
+    border-radius: 12px;
+    margin-top: 10px;
 }
+
+    .chatInput {
+        flex: 1;    
+
+        background-color: #2a3942;
+        width: 100%;
+        color: #e9edef;
+
+        border: none;
+        outline: none;
+       
+
+         
+        border-radius: 12px;    
+
+        font-size: 14px;
+    }
+
+.chatInput::placeholder {
+    color: #33434d;
+}
+
+.chatInput:focus {
+    background-color: #33434d;
+}
+
+.sendButton {
+    background-color: #005c4b;
+    color: white;
+
+    border: none;
+    border-radius: 50px;
+
+    width: 60px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sendButton:hover {
+    background-color: #008069;
+}
+
+
+
 /* Your messages - Right side */
 .myMessage {
     background-color: #005c4b;
@@ -99,7 +198,7 @@
     max-width: 75%;
     min-width: 100px;
 
-    margin: 8px auto 5px 10px;
+    margin: 8px auto 5px 5px;
     padding: 4px 8px;
 
     border-radius: 0px 10px 10px 10px;

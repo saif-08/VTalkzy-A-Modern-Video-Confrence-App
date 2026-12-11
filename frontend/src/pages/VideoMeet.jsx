@@ -436,7 +436,9 @@ function VideoMeet() {
 
     //send mesage
     let sendMessage = () => {
+        if(!message=="" && !username==""){
         socketRef.current.emit('chat-message', message, username)
+        }
         setMessage("");
 
     }
@@ -481,11 +483,14 @@ function VideoMeet() {
                 </div> :
                 <div className={styles.meetVideoContainer}>
 
-                          {showModal ? <div className={styles.chatRoom}>
-
-                        <div className={styles.chatContainer}>
+                          {showModal ? 
+                          
+                          <div className={styles.chatRoom}>
+                             <div className={styles.chatContainer}>
+                        <div className={styles.chatHeading}>
                             <h1>Chat</h1>
-
+                        </div>
+                       
                             <div className={styles.chattingDisplay}>
 
                                 {messages.length !== 0 ? messages.map((item, index) => {
@@ -512,14 +517,14 @@ function VideoMeet() {
 
 
                             </div>
-
+                                
                             <div className={styles.chattingArea}>
-                                <TextField value={message} onChange={(e) => setMessage(e.target.value)} id="outlined-basic" label="Enter Your chat" variant="outlined" />
-                                <Button variant='contained' onClick={sendMessage}>Send</Button>
+                                <TextField className={styles.chatInput} value={message} onChange={(e) => setMessage(e.target.value)} id="outlined-basic" label="Enter Your chat" variant="outlined" />
+                                <Button  className={styles.sendButton} variant='contained' onClick={sendMessage}>Send</Button>
                             </div>
 
-
-                        </div>
+                               </div>
+                        
                     </div> : <></>}
                     
 

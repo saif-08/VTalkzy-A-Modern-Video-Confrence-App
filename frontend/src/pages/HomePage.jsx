@@ -21,7 +21,7 @@ function HomeComponent() {
   
 
     return (
-        <>
+        <div className='homeContainer'>
 
             <div className="navBar">
 
@@ -69,7 +69,7 @@ function HomeComponent() {
                     <img srcSet='/logo3.png' alt="" />
                 </div>
             </div>
-        </>
+        </div>
     )
 }
 
