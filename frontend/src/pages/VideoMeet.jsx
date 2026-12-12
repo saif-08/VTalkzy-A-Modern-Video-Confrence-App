@@ -59,7 +59,7 @@ function VideoMeet() {
     let [othersmessage,setothersmessage]=useState(false);
 
     useEffect(() => {
-        console.log("HELLO")
+       
         getPermissions();
 
     })
@@ -69,19 +69,19 @@ function VideoMeet() {
             const videoPermission = await navigator.mediaDevices.getUserMedia({ video: true });
             if (videoPermission) {
                 setVideoAvailable(true);
-                console.log('Video permission granted');
+               
             } else {
                 setVideoAvailable(false);
-                console.log('Video permission denied');
+               
             }
 
             const audioPermission = await navigator.mediaDevices.getUserMedia({ audio: true });
             if (audioPermission) {
                 setAudioAvailable(true);
-                console.log('Audio permission granted');
+             
             } else {
                 setAudioAvailable(false);
-                console.log('Audio permission denied');
+               
             }
 
             if (navigator.mediaDevices.getDisplayMedia) {
@@ -108,7 +108,7 @@ function VideoMeet() {
        useEffect(() => {
         if (video !== undefined && audio !== undefined) {
             getUserMedia();
-            console.log("SET STATE HAS ", video, audio);
+            
 
         }
 
@@ -204,7 +204,7 @@ function VideoMeet() {
 
     
     let getDislayMediaSuccess = (stream) => {
-        console.log("HERE")
+       
         try {
             window.localStream.getTracks().forEach(track => track.stop())
         } catch (e) { console.log(e) }
@@ -299,13 +299,12 @@ function VideoMeet() {
 
                     // Wait for their video stream
                     connections[socketListId].onaddstream = (event) => {
-                        console.log("BEFORE:", videoRef.current);
-                        console.log("FINDING ID: ", socketListId);
+                        
 
                         let videoExists = videoRef.current.find(video => video.socketId === socketListId);
 
                         if (videoExists) {
-                            console.log("FOUND EXISTING");
+                           
 
                             // Update the stream of the existing video
                             setVideos(videos => {
@@ -317,7 +316,7 @@ function VideoMeet() {
                             });
                         } else {
                             // Create a new video
-                            console.log("CREATING NEW");
+                            
                             let newVideo = {
                                 socketId: socketListId,
                                 stream: event.stream,

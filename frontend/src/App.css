@@ -25,6 +25,7 @@
   display: flex;
   gap: 1.6rem;
   cursor: pointer;
+  font-weight: bold;
 
 }
 
@@ -59,17 +60,6 @@
   width: auto;
 }
 
-/* .homeContainer{
-      min-height: 100vh;
-    padding: 20px 0;
-
-    background:
-        radial-gradient(circle at 10% 10%, rgba(8, 112, 240, 0.16), transparent 35%),
-        radial-gradient(circle at 90% 85%, rgba(112, 64, 240, 0.16), transparent 35%),
-        linear-gradient(135deg, #0B1224, #101B35, #11172B);
-
-    color: #E8EFFF;
-} */
 
 .navBar {
   display: flex;

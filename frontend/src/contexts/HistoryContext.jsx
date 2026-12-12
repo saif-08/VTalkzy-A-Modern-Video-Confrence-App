@@ -24,7 +24,7 @@ export const HistoryProvider = ({ children }) => {
                     token: localStorage.getItem("token")
                 }
             });
-            console.log(request.data);
+           
             
             return request.data;
         } catch

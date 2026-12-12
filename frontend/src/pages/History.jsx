@@ -35,8 +35,7 @@ const History = () => {
             try {
                 const history = await getHistoryOfUser();
                 setMeetings(history);
-                console.log(meetings)
-                console.log(history);
+            
             } catch {
                 // IMPLEMENT SNACKBAR
             }
@@ -59,8 +58,7 @@ const History = () => {
     const copyMeetingCode = (code) => {
         navigator.clipboard.writeText(code);
     };
-console.log("Meetings:", meetings);
-console.log("Is Array:", Array.isArray(meetings));
+
     return (
         <Box className="historyPage">
 
